@@ -1,0 +1,62 @@
+Phân tích mô hình Client - Server cho ứng dụng Quản lý sản phẩm
+Chức năng: Xem danh sách sản phẩm (View Product List)
+1. Client (Trình duyệt)
+•	URL: http://localhost:8080/api/products
+•	HTTP Method: GET
+•	Mục đích: Yêu cầu Server lấy danh sách tất cả sản phẩm.
+•	Dữ liệu gửi đi: Không cần gửi dữ liệu trong Request Body.
+2. Server (Spring Boot)
+Khi nhận được Request từ Client, ứng dụng Spring Boot thực hiện các bước:
+1.	Controller: Tiếp nhận yêu cầu GET tại endpoint /api/products.
+2.	Service: Xử lý logic nghiệp vụ và yêu cầu lấy danh sách sản phẩm.
+3.	Repository: Truy xuất dữ liệu sản phẩm từ Database.
+4.	Trả kết quả về Controller để gửi Response cho Client.
+3. Database (Cơ sở dữ liệu)
+Giả lập Database bằng bộ nhớ RAM (In-memory).
+•	Lưu trữ danh sách sản phẩm gồm: ID, tên sản phẩm, giá và số lượng.
+•	Cung cấp dữ liệu cho Server khi có yêu cầu truy vấn.
+•	Ví dụ dữ liệu:
+ID	Name	Price	Quantity
+1	Laptop	15000000	10
+2	Mouse	300000	50
+3	Keyboard	800000	20
+4. Response (Phản hồi)
+Sau khi lấy được dữ liệu, Server trả kết quả về Client dưới định dạng JSON.
+•	HTTP Status: 200 OK
+•	Content-Type: application/json
+•	Response Body:
+[
+  {
+    "id": 1,
+    "name": "Laptop",
+    "price": 15000000,
+    "quantity": 10
+  },
+  {
+    "id": 2,
+    "name": "Mouse",
+    "price": 300000,
+    "quantity": 50
+  },
+  {
+    "id": 3,
+    "name": "Keyboard",
+    "price": 800000,
+    "quantity": 20
+  }
+]
+5. Sơ đồ luồng Request – Response
+CLIENT – Trình duyệt
+GET /api/products
+HTTP Request
+SERVER – Spring Boot
+Controller → Service → Repository
+Truy vấn / Trả dữ liệu
+DATABASE – RAM
+Lưu trữ danh sách sản phẩm
+HTTP Response – JSON (200 OK)
+CLIENT – Trình duyệt
+Nhận và hiển thị danh sách sản phẩm
+6. Kết luận
+Khi người dùng muốn xem danh sách sản phẩm, Client gửi HTTP Request với phương thức GET đến Server. Spring Boot tiếp nhận và xử lý yêu cầu, truy xuất danh sách sản phẩm từ Database (giả lập bằng RAM), sau đó trả dữ liệu về Client dưới định dạng JSON với mã trạng thái 200 OK.
+
