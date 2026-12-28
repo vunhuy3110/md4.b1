@@ -13,13 +13,13 @@ Khi nhận được Request từ Client, ứng dụng Spring Boot thực hiện 
 4.	Trả kết quả về Controller để gửi Response cho Client.
 3. Database (Cơ sở dữ liệu)
 Giả lập Database bằng bộ nhớ RAM (In-memory).
-•	Lưu trữ danh sách sản phẩm gồm: ID, tên sản phẩm, giá và số lượng.
+•	Lưu trữ danh sách sản phẩm gồm: ID, tên sản phẩm, giá .
 •	Cung cấp dữ liệu cho Server khi có yêu cầu truy vấn.
 •	Ví dụ dữ liệu:
-ID	Name	Price	Quantity
-1	Laptop	15000000	10
-2	Mouse	300000	50
-3	Keyboard	800000	20
+ID	Name	      Price
+1	Laptop Dell	  1500
+2	Iphone 15	  1200
+3   Chuột Logitech	25
 4. Response (Phản hồi)
 Sau khi lấy được dữ liệu, Server trả kết quả về Client dưới định dạng JSON.
 •	HTTP Status: 200 OK
@@ -28,20 +28,20 @@ Sau khi lấy được dữ liệu, Server trả kết quả về Client dưới
 [
   {
     "id": 1,
-    "name": "Laptop",
-    "price": 15000000,
+    "name": "Laptop Dell",
+    "price": 1500,
     "quantity": 10
   },
   {
     "id": 2,
-    "name": "Mouse",
-    "price": 300000,
+    "name": "Iphone 15",
+    "price": 1200,
     "quantity": 50
   },
   {
     "id": 3,
-    "name": "Keyboard",
-    "price": 800000,
+    "name": "Chuột Logitechd",
+    "price": 25,
     "quantity": 20
   }
 ]
